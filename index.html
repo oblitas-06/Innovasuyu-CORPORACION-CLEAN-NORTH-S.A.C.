@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Postulación — CORPORACION CLEAN NORTH S.A.C. × ProInnóvate 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f7f5;
+    --dark: #1a1a1a;
+    --mid: #555555;
+    --muted: #999999;
+    --border: #e5e5e0;
+    --accent: #1a1a1a;
+    --progress: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--dark); font-size: 14px; }
+
+  /* PROGRESS */
+  .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--border); z-index: 100; }
+  .progress-fill { height: 100%; background: var(--dark); transition: width 0.4s ease; width: 0%; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 3px; left: 0; right: 0; z-index: 99;
+    padding: 16px 48px; background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .nav-step { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; }
+
+  /* LAYOUT */
+  .container { max-width: 720px; margin: 0 auto; padding: 100px 24px 80px; }
+
+  /* STEP */
+  .step { display: none; }
+  .step.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .step-header { margin-bottom: 40px; }
+  .step-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .step-title { font-size: clamp(24px, 4vw, 36px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 10px; }
+  .step-desc { font-size: 13px; color: var(--mid); font-weight: 400; line-height: 1.7; }
+
+  /* FIELDS */
+  .field { margin-bottom: 24px; }
+  .field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark); margin-bottom: 8px; }
+  .field label span { color: var(--muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 13px 16px;
+    border: 1px solid var(--border); border-radius: 2px;
+    font-family: 'Montserrat', sans-serif; font-size: 13px;
+    color: var(--dark); background: var(--bg);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--dark); }
+  .field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-hint { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 400; }
+
+  /* RADIO GROUP */
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .radio-item:hover { border-color: var(--dark); background: var(--bg2); }
+  .radio-item input[type="radio"] { width: 16px; height: 16px; accent-color: var(--dark); flex-shrink: 0; }
+  .radio-item.selected { border-color: var(--dark); background: var(--bg2); }
+  .radio-label { font-size: 13px; font-weight: 500; }
+  .radio-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* DIVIDER */
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .section-subtitle { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; margin-top: 32px; display: flex; align-items: center; gap: 12px; }
+  .section-subtitle::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* BUTTONS */
+  .btn-row { display: flex; gap: 12px; margin-top: 40px; justify-content: space-between; align-items: center; }
+  .btn-next {
+    background: var(--dark); color: #fff;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 32px; border: none; border-radius: 2px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-next:hover { background: #333; }
+  .btn-back {
+    background: transparent; color: var(--muted);
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px 0; border: none; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .btn-back:hover { color: var(--dark); }
+  .btn-submit {
+    background: var(--dark); color: #fff;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 40px; border: none; border-radius: 2px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #333; }
+
+  /* SUCCESS */
+  .success-screen { display: none; text-align: center; padding: 80px 24px; }
+  .success-screen.show { display: block; animation: fadeIn 0.5s ease; }
+  .success-icon { font-size: 48px; margin-bottom: 24px; }
+  .success-title { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .success-desc { font-size: 14px; color: var(--mid); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+  /* REQUIRED */
+  .req { color: #cc0000; margin-left: 2px; }
+
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .container { padding: 90px 16px 60px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<nav>
+  <div class="nav-logo">CORPORACION CLEAN NORTH S.A.C. · ProInnóvate 2026</div>
+  <div class="nav-step" id="navStep">Paso 1 de 5</div>
+</nav>
+
+<div class="container">
+
+  <!-- STEP 1: DATOS DEL PROYECTO -->
+  <div class="step active" id="step1">
+    <div class="step-header">
+      <div class="step-tag">Sección 1 de 5</div>
+      <div class="step-title">Datos del proyecto</div>
+      <div class="step-desc">Cuéntanos lo básico de tu startup. Con esta información armamos la base de tu postulación.</div>
+    </div>
+
+<div class="field">
+      <label>Descripción en una línea <span class="req">*</span> <span>— el pitch de una sola oración</span></label>
+      <input type="text" id="pitch_linea" name="Descripcion del proyecto" placeholder="Ej. Plataforma de contabilidad automatizada para PYMEs en La Libertad">
+    </div>
+
+    <div class="field">
+      <label>¿Qué problema resuelve y cómo lo resuelve? <span class="req">*</span></label>
+      <textarea id="problema_solucion" name="Problema y solucion" placeholder="Describe el problema, a quién afecta y cómo tu solución lo resuelve. Mínimo 80 palabras."></textarea>
+    </div>
+
+    <div class="field">
+      <label>¿Cuál es tu ventaja competitiva? <span class="req">*</span></label>
+      <textarea id="ventaja" name="Ventaja competitiva" placeholder="¿Qué te diferencia de lo que ya existe? Tecnología propia, proceso innovador, patentes, etc."></textarea>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Región donde postulas <span class="req">*</span></label>
+        <select id="region" name="Region">
+          <option value="">Selecciona</option>
+          <option>Arequipa</option>
+          <option>Cusco</option>
+          <option>Ica</option>
+          <option>La Libertad</option>
+          <option>Piura</option>
+          <option>San Martín</option>
+          <option>Tacna</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Sector principal <span class="req">*</span></label>
+        <select id="sector" name="Sector">
+          <option value="">Selecciona</option>
+          <option>Agropecuario</option>
+          <option>Pesca / Acuicultura</option>
+          <option>Minería</option>
+          <option>Industria / Manufactura</option>
+          <option>Turismo</option>
+          <option>TIC / Tecnología</option>
+          <option>Salud</option>
+          <option>Educación</option>
+          <option>Economía Circular</option>
+          <option>Otro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Tipo de concurso al que postulas <span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item" onclick="selectRadio(this)">
+          <input type="radio" name="Tipo de concurso" value="EIN">
+          <div><div class="radio-label">EIN — Emprendimientos Innovadores</div><div class="radio-sub">Tienes un MVP o prototipo. Aún no tienes ventas consolidadas. Fondo hasta S/ 67,000.</div></div>
+        </label>
+        <label class="radio-item" onclick="selectRadio(this)">
+          <input type="radio" name="Tipo de concurso" value="EDI">
+          <div><div class="radio-label">EDI — Emprendimientos Dinámicos</div><div class="radio-sub">1 a 5 años operando con ventas entre S/ 120,000 y S/ 1,200,000. Fondo hasta S/ 150,000.</div></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Estado legal de la startup <span class="req">*</span></label>
+      <select id="estado_legal" name="Estado legal">
+        <option value="">Selecciona</option>
+        <option>Empresa constituida con RUC activo (SAC, EIRL, SRL, etc.)</option>
+        <option>Persona natural con RUC</option>
+        <option>Aún no constituida</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Presencia online <span>— links de web, redes, demo</span></label>
+      <input type="text" id="links" name="Links online" placeholder="Ej. https://miweb.com · @instagram · LinkedIn">
+    </div>
+
+    <div class="btn-row">
+      <div></div>
+      <button type="button" class="btn-next" onclick="nextStep(1)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: TRACCIÓN Y MODELO -->
+  <div class="step" id="step2">
+    <div class="step-header">
+      <div class="step-tag">Sección 2 de 5</div>
+      <div class="step-title">Tracción y modelo de negocio</div>
+      <div class="step-desc">Necesitamos evidencia de que tu producto funciona y cómo genera ingresos.</div>
+    </div>
+
+    <div class="field">
+      <label>Estado actual del producto <span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Estado del PMV" value="idea"><div class="radio-label">Solo idea — sin prototipo aún</div></label>
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Estado del PMV" value="prototipo"><div class="radio-label">Prototipo funcional</div></label>
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Estado del PMV" value="pmv_probado"><div class="radio-label">PMV probado con usuarios</div></label>
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Estado del PMV" value="ventas"><div class="radio-label">PMV validado + primeras ventas</div></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Tracción — evidencia medible <span class="req">*</span></label>
+      <textarea id="traccion" name="Traccion" placeholder="Usuarios activos, pilotos, cartas de intención, ventas, premios, entrevistas con clientes, etc. Sé específico con números."></textarea>
+    </div>
+
+    <div class="field">
+      <label>¿Cómo gana dinero el negocio? <span class="req">*</span></label>
+      <textarea id="modelo_negocio" name="Modelo de negocio" placeholder="Describe el modelo de monetización: suscripción, venta directa, comisión, B2B, B2C, marketplace, etc."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Ventas netas 2025 <span class="req">*</span> <span>— en soles S/, sin IGV</span></label>
+      <input type="text" id="ventas_2025" name="Ventas 2025" placeholder="Ej. S/ 45,000 · o 'aún no tenemos ventas'">
+    </div>
+
+    <div class="field">
+      <label>¿Qué lograrán con el capital semilla en 10 meses? <span class="req">*</span></label>
+      <textarea id="objetivo_capital" name="Objetivo con el capital semilla" placeholder="Hito principal con métricas concretas. Ej: llegar a 500 clientes pagos, abrir operaciones en 2 regiones, lanzar versión 2.0, etc."></textarea>
+    </div>
+
+    <div class="field">
+      <label>¿Han recibido financiamiento o inversión antes?</label>
+      <textarea id="financiamiento_previo" name="Financiamiento previo" placeholder="ProInnóvate, Startup Perú, ángeles, fondos privados, aceleradoras, etc. Si no, escribe 'No'."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-back" onclick="prevStep(2)">← Atrás</button>
+      <button type="button" class="btn-next" onclick="nextStep(2)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: MERCADO Y ESCALABILIDAD -->
+  <div class="step" id="step3">
+    <div class="step-header">
+      <div class="step-tag">Sección 3 de 5</div>
+      <div class="step-title">Mercado y escalabilidad</div>
+      <div class="step-desc">ProInnóvate busca proyectos que puedan crecer más allá de su región.</div>
+    </div>
+
+    <div class="field">
+      <label>¿Hasta dónde puede escalar tu startup? <span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Nivel de escala" value="regional"><div class="radio-label">Solo regional</div></label>
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Nivel de escala" value="nacional"><div class="radio-label">Nacional</div></label>
+        <label class="radio-item" onclick="selectRadio(this)"><input type="radio" name="Nivel de escala" value="latam"><div class="radio-label">Latinoamérica o internacional</div></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Mercado objetivo y tamaño estimado <span class="req">*</span></label>
+      <textarea id="mercado" name="Mercado objetivo" placeholder="¿A quién le vendes? ¿Cuántos potenciales clientes hay? ¿Cuánto facturarías si capturas X% del mercado?"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Competidores directos <span class="req">*</span></label>
+      <textarea id="competidores" name="Competidores" placeholder="Lista 2-3 competidores: nombre, web si tienen, y en qué se diferencias de ellos."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Plan para escalar fuera de la región</label>
+      <textarea id="plan_escala" name="Plan de escala" placeholder="¿Cómo piensan expandirse? ¿Qué barreras enfrentan y cómo las superarían?"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-back" onclick="prevStep(3)">← Atrás</button>
+      <button type="button" class="btn-next" onclick="nextStep(3)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: EQUIPO -->
+  <div class="step" id="step4">
+    <div class="step-header">
+      <div class="step-tag">Sección 4 de 5</div>
+      <div class="step-title">El equipo</div>
+      <div class="step-desc">El equipo tiene el mayor peso en la evaluación (35%). Necesitamos los datos de todos los integrantes.</div>
+    </div>
+
+    <div class="section-subtitle">Líder emprendedor</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Nombres y apellidos completos <span class="req">*</span></label>
+        <input type="text" id="lider_nombre" name="Lider nombre">
+      </div>
+      <div class="field">
+        <label>DNI <span class="req">*</span></label>
+        <input type="text" id="lider_dni" name="Lider DNI">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Correo electrónico <span class="req">*</span></label>
+        <input type="email" id="lider_email" name="Lider email">
+      </div>
+      <div class="field">
+        <label>Celular / WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="lider_cel" name="Lider celular">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Domicilio según DNI <span class="req">*</span> <span>— región</span></label>
+        <input type="text" id="lider_domicilio" name="Lider domicilio" placeholder="Ej. Trujillo, La Libertad">
+      </div>
+      <div class="field">
+        <label>Profesión <span class="req">*</span></label>
+        <input type="text" id="lider_profesion" name="Lider profesion">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>LinkedIn del líder <span>— debe estar público y actualizado</span></label>
+      <input type="text" id="lider_linkedin" name="Lider LinkedIn" placeholder="https://linkedin.com/in/...">
+    </div>
+
+    <div class="field">
+      <label>Rol en la startup y % de dedicación <span class="req">*</span></label>
+      <input type="text" id="lider_rol" name="Lider rol y dedicacion" placeholder="Ej. CEO / Dedicación 100%">
+    </div>
+
+    <div class="section-subtitle">Integrantes adicionales del equipo</div>
+
+    <div class="field">
+      <label>Integrante 2 <span class="req">*</span></label>
+      <textarea id="miembro2" name="Integrante 2" placeholder="Nombre completo · DNI · Correo · Celular · Domicilio (región según DNI) · Rol · % dedicación · Profesión"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Integrante 3 <span>— si aplica</span></label>
+      <textarea id="miembro3" name="Integrante 3" placeholder="Nombre completo · DNI · Correo · Celular · Domicilio · Rol · % dedicación · Profesión"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Integrante 4 <span>— si aplica</span></label>
+      <textarea id="miembro4" name="Integrante 4" placeholder="Nombre completo · DNI · Correo · Celular · Domicilio · Rol · % dedicación · Profesión"></textarea>
+    </div>
+
+    <div class="section-subtitle">Preguntas narrativas del equipo</div>
+
+    <div class="field">
+      <label>¿Por qué son el equipo ideal para este proyecto? <span class="req">*</span></label>
+      <textarea id="por_que_equipo" name="Por que son el equipo ideal" placeholder="Experiencia relevante, trabajo previo juntos, contactos clave, habilidades complementarias..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>¿Por qué eligieron este proyecto?</label>
+      <textarea id="por_que_proyecto" name="Por que eligieron el proyecto" placeholder="Motivación personal o profesional detrás de la startup."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-back" onclick="prevStep(4)">← Atrás</button>
+      <button type="button" class="btn-next" onclick="nextStep(4)">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: DATOS EMPRESA + USIL -->
+  <div class="step" id="step5">
+    <div class="step-header">
+      <div class="step-tag">Sección 5 de 5</div>
+      <div class="step-title">Datos de la empresa e incubadora</div>
+      <div class="step-desc">Última sección. Necesitamos los datos legales y tu motivación para trabajar con USIL Ventures.</div>
+    </div>
+
+    <div class="section-subtitle">Datos de la empresa</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>RUC de la empresa <span class="req">*</span></label>
+        <input type="text" id="ruc_empresa" name="RUC empresa">
+      </div>
+      <div class="field">
+        <label>Fecha de constitución <span class="req">*</span></label>
+        <input type="date" id="fecha_constitucion" name="Fecha constitucion">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Teléfono de la empresa</label>
+        <input type="tel" id="tel_empresa" name="Telefono empresa">
+      </div>
+      <div class="field">
+        <label>Correo de la empresa</label>
+        <input type="email" id="correo_empresa" name="Correo empresa">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Número de trabajadores</label>
+        <input type="number" id="num_trabajadores" name="Numero trabajadores" placeholder="0">
+      </div>
+      <div class="field">
+        <label>Ventas netas anuales 2025 <span class="req">*</span></label>
+        <input type="text" id="ventas_empresa" name="Ventas empresa 2025" placeholder="S/ 0 si aún no hay ventas">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Número de partida registral SUNARP <span>— si ya están constituidos</span></label>
+      <input type="text" id="partida_sunarp" name="Partida SUNARP">
+    </div>
+
+    <div class="section-subtitle">Para la incubadora USIL Ventures</div>
+
+    <div class="field">
+      <label>¿Por qué quieren que USIL Ventures sea su incubadora? <span class="req">*</span></label>
+      <textarea id="por_que_usil" name="Por que USIL Ventures" placeholder="¿Qué valor esperan más allá del capital? Mentoría, red de contactos, acceso a mercados, marca, etc."></textarea>
+    </div>
+
+    <div class="field">
+      <label>¿Tienen alianzas, premios, clientes ancla o validaciones externas?</label>
+      <textarea id="alianzas" name="Alianzas y premios" placeholder="Clientes corporativos, universidades, premios, publicaciones, aceleradoras, etc. Si no, escribe 'No'."></textarea>
+    </div>
+
+    <div class="field">
+      <label>¿Algo más que quieran compartir?</label>
+      <textarea id="adicional" name="Informacion adicional" placeholder="Cualquier información relevante que no hayas podido incluir en las secciones anteriores."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-back" onclick="prevStep(5)">← Atrás</button>
+      <button type="button" class="btn-submit" onclick="submitForm()">Enviar formulario ✓</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">¡Formulario enviado!</div>
+    <div class="success-desc">Recibimos toda tu información. En las próximas 24 horas te contactamos para coordinar la siguiente sesión y arrancar con la postulación.<br><br>Recuerda que la convocatoria cierra el <strong>19 de mayo a la 1:00 PM</strong>.</div>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 5;
+
+  function updateProgress() {
+    const pct = ((currentStep - 1) / (totalSteps - 1)) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('navStep').textContent = `Paso ${currentStep} de ${totalSteps}`;
+  }
+
+  function nextStep(from) {
+    document.getElementById('step' + from).classList.remove('active');
+    currentStep = from + 1;
+    document.getElementById('step' + currentStep).classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function prevStep(from) {
+    document.getElementById('step' + from).classList.remove('active');
+    currentStep = from - 1;
+    document.getElementById('step' + currentStep).classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selectRadio(label) {
+    const group = label.closest('.radio-group');
+    group.querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
+    label.classList.add('selected');
+    label.querySelector('input').checked = true;
+  }
+
+  function submitForm() {
+    const fields = [
+      'pitch_linea','problema_solucion','ventaja','region','sector','estado_legal','links',
+      'traccion','modelo_negocio','ventas_2025','objetivo_capital','financiamiento_previo',
+      'mercado','competidores','plan_escala',
+      'lider_nombre','lider_dni','lider_email','lider_cel','lider_domicilio','lider_profesion','lider_linkedin','lider_rol',
+      'miembro2','miembro3','miembro4','por_que_equipo','por_que_proyecto',
+      'ruc_empresa','fecha_constitucion','tel_empresa','correo_empresa','num_trabajadores','ventas_empresa','partida_sunarp',
+      'por_que_usil','alianzas','adicional'
+    ];
+
+    const radios = ['Tipo de concurso','Estado del PMV','Nivel de escala'];
+
+    const data = {};
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) data[el.name || id] = el.value;
+    });
+    radios.forEach(name => {
+      const el = document.querySelector('input[name="' + name + '"]:checked');
+      if (el) data[name] = el.value;
+    });
+
+    fetch('https://formspree.io/f/xzdodpgl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(r => {
+      if (r.ok) {
+        document.getElementById('step5').classList.remove('active');
+        document.getElementById('successScreen').classList.add('show');
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('navStep').textContent = '¡Completado!';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else { alert('Error al enviar. Intenta nuevamente.'); }
+    }).catch(() => alert('Error de conexión.'));
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
